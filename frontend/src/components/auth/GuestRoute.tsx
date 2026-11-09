@@ -1,5 +1,6 @@
 import { Navigate, Outlet } from 'react-router';
 import { useAuth } from '../../hooks/useAuth';
+import LoadingScreen from '../ui/LoadingScreen';
 
 /**
  * 未ログインユーザー専用ルートのレイアウトルート。
@@ -9,7 +10,7 @@ function GuestRoute() {
   const { user, isCheckingAuth, authError } = useAuth();
 
   if (isCheckingAuth) {
-    return <p>確認中...</p>;
+    return <LoadingScreen />;
   }
 
   if (authError) {

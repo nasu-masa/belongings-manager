@@ -1,5 +1,6 @@
 import { Navigate, Outlet, useLocation } from 'react-router';
 import { useAuth } from '../../hooks/useAuth';
+import LoadingScreen from '../ui/LoadingScreen';
 
 /**
  * ログインが必要なルートのレイアウトルート。
@@ -10,7 +11,7 @@ function ProtectedRoute() {
   const location = useLocation();
 
   if (isCheckingAuth) {
-    return <p>確認中...</p>;
+    return <LoadingScreen />;
   }
 
   if (authError) {
