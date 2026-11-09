@@ -79,6 +79,7 @@ function RegisterPage() {
           className="mb-5"
           id="password"
           label="パスワード"
+          hint="8文字以上で入力してください"
           type="password"
           error={errors.password?.message}
           {...register('password', {
