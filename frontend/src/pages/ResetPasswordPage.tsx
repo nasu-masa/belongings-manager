@@ -3,9 +3,10 @@ import { useNavigate, useSearchParams } from 'react-router';
 import { useForm, type SubmitHandler } from 'react-hook-form';
 import { resetPassword, type ResetPasswordInput } from '../lib/auth';
 import setValidationErrors from '../lib/formValidation';
-
-const inputClass =
-  'block w-full rounded-md border border-stone-300 bg-white px-3 py-2.5 text-base text-stone-900 placeholder:text-stone-400 transition-colors focus:border-emerald-700 focus:outline-none focus:ring-2 focus:ring-emerald-700/20 aria-[invalid=true]:border-red-400 aria-[invalid=true]:focus:ring-red-400/20';
+import AuthCard from '../components/ui/AuthCard';
+import TextField from '../components/ui/TextField';
+import Button from '../components/ui/Button';
+import Alert from '../components/ui/Alert';
 
 function ResetPasswordPage() {
   const [errorMessage, setErrorMessage] = useState('');
@@ -56,98 +57,48 @@ function ResetPasswordPage() {
   };
 
   return (
-    <div className="flex flex-1 items-center justify-center bg-stone-50 px-4 py-12 text-left">
-      <div className="w-full max-w-sm rounded-lg border border-stone-200 bg-white p-10 shadow-sm">
-        <h1 className="mb-7 text-xl font-semibold tracking-tight text-stone-900">
-          パスワードのリセット
-        </h1>
-        <form onSubmit={handleSubmit(onSubmit)} noValidate>
-          <div className="mb-5">
-            <label
-              className="mb-1.5 block text-sm font-medium text-stone-700"
-              htmlFor="password"
-            >
-              新しいパスワード
-            </label>
-            <input
-              className={inputClass}
-              type="password"
-              id="password"
-              aria-invalid={errors.password ? 'true' : 'false'}
-              aria-describedby={errors.password ? 'password-error' : undefined}
-              {...register('password', {
-                required: 'パスワードを入力してください',
-                minLength: {
-                  value: 8,
-                  message: 'パスワードは８文字以上で入力してください',
-                },
-              })}
-            />
-            {errors.password && (
-              <p
-                className="mt-1.5 text-sm text-red-600"
-                id="password-error"
-                role="alert"
-              >
-                {errors.password.message}
-              </p>
-            )}
-          </div>
+    <AuthCard title="パスワードのリセット">
+      <form onSubmit={handleSubmit(onSubmit)} noValidate>
+        <TextField
+          className="mb-5"
+          id="password"
+          label="新しいパスワード"
+          type="password"
+          error={errors.password?.message}
+          {...register('password', {
+            required: 'パスワードを入力してください',
+            minLength: {
+              value: 8,
+              message: 'パスワードは８文字以上で入力してください',
+            },
+          })}
+        />
 
-          <div className="mb-5">
-            <label
-              className="mb-1.5 block text-sm font-medium text-stone-700"
-              htmlFor="password_confirmation"
-            >
-              パスワード確認
-            </label>
-            <input
-              className={inputClass}
-              type="password"
-              id="password_confirmation"
-              aria-invalid={errors.password_confirmation ? 'true' : 'false'}
-              aria-describedby={
-                errors.password_confirmation
-                  ? 'password-confirmation-error'
-                  : undefined
-              }
-              {...register('password_confirmation', {
-                required: '確認用パスワードを入力してください',
-                deps: ['password'],
-                validate: (value) =>
-                  value === password || 'パスワードが一致しません',
-              })}
-            />
-            {errors.password_confirmation && (
-              <p
-                className="mt-1.5 text-sm text-red-600"
-                id="password-confirmation-error"
-                role="alert"
-              >
-                {errors.password_confirmation.message}
-              </p>
-            )}
-          </div>
+        <TextField
+          className="mb-5"
+          id="password_confirmation"
+          label="パスワード確認"
+          type="password"
+          error={errors.password_confirmation?.message}
+          {...register('password_confirmation', {
+            required: '確認用パスワードを入力してください',
+            deps: ['password'],
+            validate: (value) =>
+              value === password || 'パスワードが一致しません',
+          })}
+        />
 
-          <button
-            className="mt-2 block w-full rounded-md bg-emerald-700 px-4 py-2.5 text-sm font-medium text-white transition-colors hover:bg-emerald-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-700/40 focus-visible:ring-offset-1 disabled:cursor-not-allowed disabled:opacity-60"
-            type="submit"
-            disabled={isSubmitting}
-          >
-            {isSubmitting ? 'リセット中...' : 'パスワードをリセット'}
-          </button>
+        <Button className="mt-2" type="submit" disabled={isSubmitting}>
+          {isSubmitting ? 'リセット中...' : 'パスワードをリセット'}
+        </Button>
 
-          {errorMessage && (
-            <p
-              className="mt-4 rounded-md border border-red-200 bg-red-50 px-3 py-2.5 text-sm text-red-700"
-              role="alert"
-            >
-              {errorMessage}
-            </p>
-          )}
-        </form>
-      </div>
-    </div>
+        {errorMessage && (
+          <Alert className="mt-4" variant="error" role="alert">
+            {errorMessage}
+          </Alert>
+        )}
+      </form>
+    </AuthCard>
   );
 }
 
