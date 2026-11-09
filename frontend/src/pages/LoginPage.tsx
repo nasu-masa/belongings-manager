@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Link, useLocation } from 'react-router';
+import { useLocation } from 'react-router';
 import { useForm, type SubmitHandler } from 'react-hook-form';
 import { loginUser, type LoginInput } from '../lib/auth';
 import setValidationErrors from '../lib/formValidation';
@@ -8,6 +8,7 @@ import AuthCard from '../components/ui/AuthCard';
 import TextField from '../components/ui/TextField';
 import Button from '../components/ui/Button';
 import Alert from '../components/ui/Alert';
+import TextLink from '../components/ui/TextLink';
 
 function LoginPage() {
   const [errorMessage, setErrorMessage] = useState('');
@@ -76,13 +77,8 @@ function LoginPage() {
             required: 'パスワードを入力してください',
           })}
         />
-        <div className="mt-2 text-right">
-          <Link
-            to="/forgot-password"
-            className="text-sm text-emerald-700 hover:text-emerald-800 hover:underline"
-          >
-            パスワードをお忘れの方
-          </Link>
+        <div className="mt-2 text-right text-sm">
+          <TextLink to="/forgot-password">パスワードをお忘れの方</TextLink>
         </div>
 
         <Button className="mt-2" type="submit" disabled={isSubmitting}>
