@@ -7,6 +7,7 @@ import AuthCard from '../components/ui/AuthCard';
 import TextField from '../components/ui/TextField';
 import Button from '../components/ui/Button';
 import Alert from '../components/ui/Alert';
+import TextLink from '../components/ui/TextLink';
 
 function RegisterPage() {
   const [errorMessage, setErrorMessage] = useState('');
@@ -113,6 +114,11 @@ function RegisterPage() {
           </Alert>
         )}
       </form>
+
+      <p className="mt-6 text-right text-sm text-stone-600">
+        すでにアカウントをお持ちの方は
+        <TextLink to="/login">ログイン</TextLink>
+      </p>
     </AuthCard>
   );
 }

@@ -91,6 +91,11 @@ function LoginPage() {
           </Alert>
         )}
       </form>
+
+      <p className="mt-6 text-right text-sm text-stone-600">
+        アカウントをお持ちでない方は
+        <TextLink to="/register">会員登録</TextLink>
+      </p>
     </AuthCard>
   );
 }
