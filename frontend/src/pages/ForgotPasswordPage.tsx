@@ -6,6 +6,7 @@ import AuthCard from '../components/ui/AuthCard';
 import TextField from '../components/ui/TextField';
 import Button from '../components/ui/Button';
 import Alert from '../components/ui/Alert';
+import TextLink from '../components/ui/TextLink';
 
 function ForgotPasswordPage() {
   const [successMessage, setSuccessMessage] = useState('');
@@ -72,6 +73,10 @@ function ForgotPasswordPage() {
           </Alert>
         )}
       </form>
+
+      <p className="mt-6 text-right text-sm">
+        <TextLink to="/login">ログイン画面に戻る</TextLink>
+      </p>
     </AuthCard>
   );
 }
