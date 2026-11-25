@@ -42,9 +42,8 @@ function ResetPasswordPage() {
         },
       });
     } catch (error) {
+      // token / email は入力欄がないため、エラーは下の共通メッセージで表示する
       const handled = setValidationErrors(error, setError, [
-        'token',
-        'email',
         'password',
         'password_confirmation',
       ]);

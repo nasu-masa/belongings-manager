@@ -26,6 +26,20 @@ services:
       db:
         condition: service_healthy
 
+  # Queue worker (database queue)
+  # --timeout は config/queue.php の retry_after (90秒) より短くする
+  queue:
+    build:
+      context: .
+      dockerfile: docker/php/Dockerfile
+    command: php artisan queue:work database --tries=3 --timeout=60 --sleep=3
+    volumes:
+      - ./backend:/var/www/html
+    depends_on:
+      db:
+        condition: service_healthy
+    restart: unless-stopped
+
   # PostgreSQL
   db:
     image: postgres:18-alpine

@@ -1,7 +1,7 @@
 import { useState } from 'react';
+import axios from 'axios';
 import { useForm, type SubmitHandler } from 'react-hook-form';
 import { forgotPassword, type ForgotPasswordInput } from '../lib/auth';
-import setValidationErrors from '../lib/formValidation';
 import AuthCard from '../components/ui/AuthCard';
 import TextField from '../components/ui/TextField';
 import Button from '../components/ui/Button';
@@ -25,17 +25,31 @@ function ForgotPasswordPage() {
 
     try {
       await forgotPassword(data);
+      // 登録の有無に関わらず同じ文言
       setSuccessMessage(
-        'パスワードリセット用のメールを送信しました。\nメールをご確認ください。',
+        'ご入力いただいたメールアドレスが登録されている場合、\nパスワード再設定用のメールが送信されます。',
       );
     } catch (error) {
-      const handled = setValidationErrors(error, setError, ['email']);
-
-      if (!handled) {
-        setErrorMessage(
-          '送信に失敗しました。 しばらくしてから再度お試しください。',
-        );
+      // サーバーの 422 はメールアドレスの必須・形式エラーのみ。英語文言を日本語に置き換える
+      if (axios.isAxiosError(error) && error.response?.status === 422) {
+        setError('email', {
+          type: 'server',
+          message: 'メールアドレス形式で入力してください',
+        });
+        return;
       }
+
+      // レート制限 (429)
+      if (axios.isAxiosError(error) && error.response?.status === 429) {
+        setErrorMessage(
+          'リクエストが多すぎます。しばらく時間をおいてから再度お試しください。',
+        );
+        return;
+      }
+
+      setErrorMessage(
+        '送信に失敗しました。しばらくしてから再度お試しください。',
+      );
     }
   };
 
